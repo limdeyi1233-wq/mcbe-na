@@ -1,0 +1,103 @@
+## NA 优化 —— 简体中文
+pack.name=NA 优化 · 资源包
+pack.description=NA 优化的界面文字与粒子优化（在包设置中选择粒子档位）
+
+na.common.on=§a开启§r
+na.common.off=§c关闭§r
+na.common.save=保存
+na.common.saved=设置已保存。
+na.common.confirm=确定
+na.common.cancel=取消
+na.common.refresh=刷新
+na.common.back=返回
+
+na.dim.overworld=主世界
+na.dim.nether=下界
+na.dim.the_end=末地
+
+na.dir.n=北
+na.dir.ne=东北
+na.dir.e=东
+na.dir.se=东南
+na.dir.s=南
+na.dir.sw=西南
+na.dir.w=西
+na.dir.nw=西北
+
+na.welcome=本世界已启用 §bNA 优化§r。输入 §e/na:menu§r 打开个人设置（性能 HUD、夜视高亮、缩放）。
+na.welcome.op=已启用 §bNA 优化§r。输入 §e/na:menu§r 打开菜单调整清理、实体限制和卡顿保护；输入 §e/na:lagcheck§r 查找卡顿来源。
+
+na.menu.title=NA 优化
+na.menu.body=请选择：
+na.menu.body_op=请选择（你是管理员，可以修改服务器优化设置）：
+na.menu.personal=个人设置
+na.menu.status=服务器状态
+na.menu.settings=优化设置
+na.menu.clean_now=立即清理
+na.menu.lagcheck=卡顿分析
+na.menu.reset=恢复默认设置
+
+na.personal.title=个人设置
+na.personal.hud=性能 HUD（TPS、实体数、坐标）
+na.personal.fullbright=夜视高亮（Fullbright）
+na.personal.sneak_zoom=空手潜行时缩放视野
+na.personal.zoom_fov=缩放时的视野
+
+na.settings.body=服务器优化设置（仅管理员可修改）：
+na.settings.cleanup.title=定时清理
+na.settings.cleanup.enabled=启用定时清理
+na.settings.cleanup.interval=清理间隔（分钟）
+na.settings.cleanup.min_age=只清理存在超过此秒数的掉落物
+na.settings.cleanup.items=清理掉落物
+na.settings.cleanup.xp=清理经验球
+na.settings.cleanup.arrows=清理插在方块上的箭
+na.settings.cleanup.enchanted=保护附魔物品
+na.settings.cleanup.death=玩家死亡点附近的保护时长（分钟）
+na.settings.cleanup.announce=全服广播倒计时和清理结果
+na.settings.cleanup.whitelist=额外的白名单物品 ID（用逗号分隔）
+na.settings.limiter.title=实体密度限制
+na.settings.limiter.enabled=启用实体密度限制
+na.settings.limiter.per_type=每个区块同种生物上限
+na.settings.limiter.items=每个区块掉落物上限
+na.settings.limiter.scan=实体扫描间隔（秒）
+na.settings.limiter.notify=向管理员报告被移除的实体
+na.settings.limiter.exclude=不受限制的实体 ID（用逗号分隔）
+na.settings.lagguard.title=卡顿保护
+na.settings.lagguard.enabled=启用卡顿保护
+na.settings.lagguard.threshold=TPS 持续低于此值时自动处理
+na.settings.lagguard.cooldown=两次自动处理的最短间隔（秒）
+
+na.clean.confirm=立即清理所有维度中的掉落物、经验球和插在方块上的箭吗？受保护的物品不会被清理。
+na.clean.busy=正在清理，请稍候。
+na.cleanup.warn=§e地上的掉落物将在 §c%s§e 秒后清理。
+na.cleanup.done=清理完成：掉落物 §e%s§r，经验球 §e%s§r，箭 §e%s§r。
+na.reset.confirm=把所有优化设置恢复为默认值吗？玩家的个人设置不受影响。
+na.reset.done=已恢复默认设置。
+
+na.limiter.removed=§7实体密度限制移除了 %s 个实体（%s）。
+na.lag.triggered=§cTPS 过低（%s，阈值 %s）§r，已自动清理并收紧实体限制。
+
+na.cmd.hud=性能 HUD：%s
+na.cmd.fullbright=夜视高亮：%s
+na.cmd.zoom=缩放：%s（视野 %s）
+
+na.hud.line1=§7TPS§r %s §8|§r §7tick§r %sms §8|§r §7实体§r %s §8|§r §7掉落物§r %s
+na.hud.line2=§7XYZ§r %s %s %s §8|§r §7朝向§r %s §8|§r §7区块§r %s, %s
+na.hud.line3=§7生物群系§r %s §8|§r §7光照（方块/天空）§r %s
+
+na.report.header=§l服务器状态§r
+na.report.tps=TPS（1 秒/10 秒/60 秒）：%s / %s / %s §7（平均 tick 间隔 %sms）
+na.report.dim=%s：实体 §e%s§r，掉落物 §e%s§r，经验球 §e%s§r，箭 §e%s§r
+na.report.scan=§7数据来自 %s 秒前的扫描（每 %s 秒扫描一次）
+na.report.next_cleanup=下次定时清理：§e%s§r 秒后
+na.report.cleanup_off=定时清理：§c已关闭
+na.report.last_cleanup=上次清理（%s 秒前）：掉落物 %s，经验球 %s，箭 %s
+na.report.limiter=实体密度限制累计移除：%s
+na.report.lagguard=卡顿保护触发次数：%s
+
+na.lagcheck.header=§l卡顿分析§r
+na.lagcheck.types=§6数量最多的实体：
+na.lagcheck.type_row=  %s. %s §e×%s
+na.lagcheck.chunks=§6实体最密集的区块：
+na.lagcheck.chunk_row=  %s. %s (%s, %s) §e×%s
+na.lagcheck.none=  §7暂无数据，请稍后再试。

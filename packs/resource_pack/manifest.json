@@ -1,0 +1,22 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "pack.name",
+    "description": "pack.description",
+    "uuid": "f1a41c19-4645-4ec8-99e9-3076b558e7de",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 120]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "2379bc66-d934-48d1-98de-f324f8994cd8",
+      "version": [1, 0, 0]
+    }
+  ],
+  "subpacks": [
+    { "folder_name": "vanilla", "name": "原版粒子 / Vanilla particles", "memory_tier": 1 },
+    { "folder_name": "minimal", "name": "极简粒子 / Minimal particles", "memory_tier": 1 },
+    { "folder_name": "lite", "name": "轻量粒子（推荐）/ Lite particles (recommended)", "memory_tier": 1 }
+  ]
+}

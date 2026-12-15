@@ -1,0 +1,19 @@
+{
+  "name": "na-optimizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NA Optimizer - a Java-style performance add-on for Minecraft Bedrock Edition (Script API)",
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "lint:json": "node tools/validate.mjs",
+    "gen:particles": "node tools/gen-particles.mjs",
+    "build": "node tools/validate.mjs && node tools/build.mjs",
+    "test": "node --import ./tools/test/register.mjs --test \"tools/test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@minecraft/server": "2.3.0",
+    "@minecraft/server-ui": "2.0.0",
+    "typescript": "^5.6.0"
+  }
+}

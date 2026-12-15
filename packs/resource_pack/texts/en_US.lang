@@ -1,0 +1,103 @@
+## NA Optimizer - English
+pack.name=NA Optimizer - Resources
+pack.description=Text for NA Optimizer and optimized particles (choose a particle level in the pack settings)
+
+na.common.on=§aon§r
+na.common.off=§coff§r
+na.common.save=Save
+na.common.saved=Settings saved.
+na.common.confirm=Confirm
+na.common.cancel=Cancel
+na.common.refresh=Refresh
+na.common.back=Back
+
+na.dim.overworld=Overworld
+na.dim.nether=Nether
+na.dim.the_end=The End
+
+na.dir.n=N
+na.dir.ne=NE
+na.dir.e=E
+na.dir.se=SE
+na.dir.s=S
+na.dir.sw=SW
+na.dir.w=W
+na.dir.nw=NW
+
+na.welcome=This world runs §bNA Optimizer§r. Type §e/na:menu§r for personal options (performance HUD, fullbright, zoom).
+na.welcome.op=§bNA Optimizer§r is active. Type §e/na:menu§r to adjust cleanup, entity limits and the lag guard, or §e/na:lagcheck§r to find lag sources.
+
+na.menu.title=NA Optimizer
+na.menu.body=Choose an option:
+na.menu.body_op=Choose an option (you are an operator and can change the server settings):
+na.menu.personal=Personal options
+na.menu.status=Server status
+na.menu.settings=Optimizer settings
+na.menu.clean_now=Clean up now
+na.menu.lagcheck=Lag check
+na.menu.reset=Restore defaults
+
+na.personal.title=Personal options
+na.personal.hud=Performance HUD (TPS, entities, coordinates)
+na.personal.fullbright=Fullbright
+na.personal.sneak_zoom=Zoom while sneaking with an empty hand
+na.personal.zoom_fov=Zoom field of view
+
+na.settings.body=Server optimizer settings (operators only):
+na.settings.cleanup.title=Scheduled cleanup
+na.settings.cleanup.enabled=Enable scheduled cleanup
+na.settings.cleanup.interval=Interval (minutes)
+na.settings.cleanup.min_age=Only clean items older than (seconds)
+na.settings.cleanup.items=Clean dropped items
+na.settings.cleanup.xp=Clean XP orbs
+na.settings.cleanup.arrows=Clean arrows stuck in blocks
+na.settings.cleanup.enchanted=Protect enchanted items
+na.settings.cleanup.death=Protect items near player deaths for (minutes)
+na.settings.cleanup.announce=Broadcast countdown and results
+na.settings.cleanup.whitelist=Extra protected item IDs (comma separated)
+na.settings.limiter.title=Entity density limit
+na.settings.limiter.enabled=Enable entity density limit
+na.settings.limiter.per_type=Max mobs of one type per chunk
+na.settings.limiter.items=Max dropped items per chunk
+na.settings.limiter.scan=Entity scan interval (seconds)
+na.settings.limiter.notify=Report removed entities to operators
+na.settings.limiter.exclude=Entity IDs never limited (comma separated)
+na.settings.lagguard.title=Lag guard
+na.settings.lagguard.enabled=Enable lag guard
+na.settings.lagguard.threshold=Act when TPS stays below
+na.settings.lagguard.cooldown=Minimum time between actions (seconds)
+
+na.clean.confirm=Clean dropped items, XP orbs and stuck arrows in all dimensions now? Protected items are kept.
+na.clean.busy=A cleanup is already running.
+na.cleanup.warn=§eDropped items will be cleared in §c%s§e seconds.
+na.cleanup.done=Cleanup finished: items §e%s§r, XP orbs §e%s§r, arrows §e%s§r.
+na.reset.confirm=Restore all optimizer settings to their defaults? Personal options are not affected.
+na.reset.done=Settings restored to defaults.
+
+na.limiter.removed=§7The entity density limit removed %s entities (%s).
+na.lag.triggered=§cLow TPS (%s, threshold %s)§r: cleaned up and tightened entity limits.
+
+na.cmd.hud=Performance HUD: %s
+na.cmd.fullbright=Fullbright: %s
+na.cmd.zoom=Zoom: %s (FOV %s)
+
+na.hud.line1=§7TPS§r %s §8|§r §7tick§r %sms §8|§r §7entities§r %s §8|§r §7items§r %s
+na.hud.line2=§7XYZ§r %s %s %s §8|§r §7facing§r %s §8|§r §7chunk§r %s, %s
+na.hud.line3=§7biome§r %s §8|§r §7light (block/sky)§r %s
+
+na.report.header=§lServer status§r
+na.report.tps=TPS (1s/10s/60s): %s / %s / %s §7(average tick interval %sms)
+na.report.dim=%s: entities §e%s§r, items §e%s§r, XP orbs §e%s§r, arrows §e%s§r
+na.report.scan=§7Data from a scan %s s ago (scans every %s s)
+na.report.next_cleanup=Next scheduled cleanup in §e%s§r s
+na.report.cleanup_off=Scheduled cleanup: §coff
+na.report.last_cleanup=Last cleanup (%s s ago): items %s, XP orbs %s, arrows %s
+na.report.limiter=Removed by the entity density limit: %s
+na.report.lagguard=Lag guard triggered: %s times
+
+na.lagcheck.header=§lLag check§r
+na.lagcheck.types=§6Most common entities:
+na.lagcheck.type_row=  %s. %s §ex%s
+na.lagcheck.chunks=§6Busiest chunks:
+na.lagcheck.chunk_row=  %s. %s (%s, %s) §ex%s
+na.lagcheck.none=  §7No data yet, try again in a few seconds.
