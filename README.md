@@ -43,6 +43,21 @@
 
 > 不支持网易我的世界（中国版）：中国版用的是 Python ModSDK，和国际版的脚本 API 不通用。
 
+### 在 LeviLauncher 中使用
+
+[LeviLauncher](https://github.com/LiteLDev/LeviLauncher)（LiteLDev 开发的基岩版启动器，有 Windows 和 Android 版）
+启动的是正版游戏本体，本附加包不需要任何修改，按普通附加包导入即可：
+
+1. 在 LeviLauncher 里选中要用的实例，确认它的游戏版本是 **1.21.120 或更新**。
+2. 打开实例的 **内容（Content）** 页面，点 **导入（Import）** 选择 `NA-Optimizer-1.0.0.mcaddon`，
+   或者直接把文件拖到这个页面上。行为包和资源包会一起导入。
+   - 不要导入到 **模组（Mods）** 页面：那里放的是 LeviLamina 等原生模组（`.dll`），不是附加包。
+   - 开启了 **版本隔离** 的实例有自己独立的世界和资源包。在资源管理器里直接双击 `.mcaddon`，
+     文件可能会进入默认的游戏数据，而不是这个实例。所以请在 LeviLauncher 里导入。
+3. 从 LeviLauncher 启动这个实例，在世界设置的 **行为包** 中启用 “NA 优化 · 行为包”。
+
+Android 版（LeviLauncher Android）也是在 **内容** 页面导入 `.mcaddon`。
+
 ### 选择粒子档位
 
 在 **设置 → 全局资源** 或世界的资源包列表里，点 “NA 优化 · 资源包” 旁边的齿轮：
