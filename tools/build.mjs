@@ -2,6 +2,7 @@
 //   dist/NA-Optimizer-<version>.mcaddon   both packs; double-click to import into Minecraft
 //   dist/NA-Optimizer-BP-<version>.mcpack
 //   dist/NA-Optimizer-RP-<version>.mcpack
+//   dist/NA-Optimizer-InstantUI-<version>.mcpack   optional pack without UI transition animations
 // Uses only Node built-ins (a minimal ZIP writer), so it works on Windows, macOS and Linux.
 
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -131,17 +132,21 @@ async function main() {
 
   const bp = await collect(join(ROOT, 'packs/behavior_pack'), '');
   const rp = await collect(join(ROOT, 'packs/resource_pack'), '');
+  const ui = await collect(join(ROOT, 'packs/instant_ui'), '');
   const addon = [
     { name: 'NA_Optimizer_BP/' },
     ...(await collect(join(ROOT, 'packs/behavior_pack'), 'NA_Optimizer_BP/')),
     { name: 'NA_Optimizer_RP/' },
     ...(await collect(join(ROOT, 'packs/resource_pack'), 'NA_Optimizer_RP/')),
+    { name: 'NA_Optimizer_InstantUI/' },
+    ...(await collect(join(ROOT, 'packs/instant_ui'), 'NA_Optimizer_InstantUI/')),
   ];
 
   const outputs = [
     [`NA-Optimizer-${version}.mcaddon`, zip(addon)],
     [`NA-Optimizer-BP-${version}.mcpack`, zip(bp)],
     [`NA-Optimizer-RP-${version}.mcpack`, zip(rp)],
+    [`NA-Optimizer-InstantUI-${version}.mcpack`, zip(ui)],
   ];
   for (const [name, data] of outputs) {
     await writeFile(join(DIST, /** @type {string} */ (name)), /** @type {Buffer} */ (data));

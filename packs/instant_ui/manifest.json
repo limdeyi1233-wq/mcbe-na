@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "NA 优化 · 界面秒开 / Instant UI",
+    "description": "打开和关闭界面、箱子时不再播放过渡动画。\nNo transition animations when screens and containers open or close.",
+    "uuid": "0475f417-b4bf-4210-bb37-743dce10d6f4",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 120]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "56cc13e1-7750-4012-a10c-f623bd8df6ea",
+      "version": [1, 0, 0]
+    }
+  ]
+}

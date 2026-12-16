@@ -21,6 +21,7 @@
 | OptiFine 全亮 | **夜视高亮**：没有粒子、不会闪烁的夜视 | 每位玩家自己开 |
 | OptiFine 缩放（C 键） | **缩放**：`/na:zoom`，或空手潜行时自动缩放 | 每位玩家自己开 |
 | Sodium / 视频设置 | **粒子优化**（资源包子包）：减少营火烟、樱花/苍白橡树落叶、方块破碎、气泡柱等粒子 | 轻量档 |
+| 去掉界面动画的模组 | **界面秒开**（单独的资源包）：打开和关闭界面、箱子时不播放过渡动画 | 需要单独启用 |
 
 ### 不会被清理 / 移除的东西
 
@@ -34,9 +35,10 @@
 ## 安装
 
 1. 准备好 `NA-Optimizer-1.0.0.mcaddon`（自己打包的话见下方“开发”一节，文件在 `dist/`）。
-2. 双击 `.mcaddon`，Minecraft 会自动导入行为包和资源包。
-3. 在世界设置的 **行为包** 中启用 “NA 优化 · 行为包”（资源包会自动一起启用）。
+2. 双击 `.mcaddon`，Minecraft 会自动导入行为包和两个资源包。
+3. 在世界设置的 **行为包** 中启用 “NA 优化 · 行为包”（NA 优化资源包会自动一起启用）。
 4. 进入世界后输入 `/na:menu` 打开菜单。
+5. 可选：在 **设置 → 全局资源** 中启用 “NA 优化 · 界面秒开”，见下方[界面秒开](#界面秒开)。
 
 **要求**：Minecraft 基岩版 **1.21.120 或更新**。不需要开启作弊，也不需要打开实验性玩法。
 单人、局域网、Realms 和专用服务器（BDS）都可以用。
@@ -51,18 +53,33 @@
 1. 在 LeviLauncher 里选中要用的实例，确认它的游戏版本是 **1.21.120 或更新**。
 2. 打开实例的 **内容（Content）** 页面，点 **导入（Import）** 选择 `NA-Optimizer-1.0.0.mcaddon`，
    或者直接把文件拖到这个页面上。行为包和资源包会一起导入。
-   - 不要导入到 **模组（Mods）** 页面：那里放的是 LeviLamina 等原生模组（`.dll`），不是附加包。
+   - 不要导入到 **模组（Mods）** 页面：那里放的是原生模组（Windows 的 LeviLamina `.dll`、Android 的 `.levipack`），不是附加包。
    - 开启了 **版本隔离** 的实例有自己独立的世界和资源包。在资源管理器里直接双击 `.mcaddon`，
      文件可能会进入默认的游戏数据，而不是这个实例。所以请在 LeviLauncher 里导入。
 3. 从 LeviLauncher 启动这个实例，在世界设置的 **行为包** 中启用 “NA 优化 · 行为包”。
 
 Android 版（LeviLauncher Android）也是在 **内容** 页面导入 `.mcaddon`。
 
-### 原生模组版（LeviLamina）
+### 原生模组版
 
-如果你在 Windows 上用 LeviLauncher 并安装了 LeviLamina，还可以装 [`native/`](native/README.md) 里的原生模组。
-它能做附加包做不到的客户端优化：实体渲染距离、引擎粒子限制、按住 C 缩放、F6 显示 FPS 面板。
-它和附加包可以同时使用。原生模组只支持游戏 1.26.60.x，安装方法见 [native/README.md](native/README.md)。
+附加包之外还有两个原生模组，都和附加包互相补充，可以同时使用：
+
+| 平台 | 目录 | 功能 | 游戏版本 |
+| --- | --- | --- | --- |
+| **Android**（LeviLauncher Android） | [`native-android/`](native-android/README.md) | FPS 面板、帧率上限、发热时自动限帧、垂直同步开关、请求高刷新率；在游戏内模组菜单里设置 | 不限（只修改 EGL 图形接口） |
+| **Windows**（LeviLauncher + LeviLamina） | [`native/`](native/README.md) | 实体渲染距离、引擎粒子限制、按住 C 缩放、F6 显示 FPS 面板 | 只支持 1.26.60.x |
+
+Windows 版能做的更多，是因为 LeviLamina 提供了游戏内部函数的符号；Android 版拿不到这些符号，
+所以实体渲染距离、粒子限制和缩放只有 Windows 版有。
+
+### 界面秒开
+
+“NA 优化 · 界面秒开” 是一个单独的资源包（已经包含在 `.mcaddon` 里，也可以单独导入
+`NA-Optimizer-InstantUI-1.0.0.mcpack`）。启用后，打开和关闭界面、箱子、对话框时不再播放缩放和淡入淡出动画。
+
+- 在 **设置 → 全局资源** 中启用，对所有世界和服务器都生效。
+- 它只去掉动画，不会加快世界加载、网络或服务器的响应。
+- 动画时长设成 0.01 秒而不是 0：界面的关闭依赖动画的“结束事件”，保留一个极短的时长更稳妥，看起来和没有动画一样。
 
 ### 选择粒子档位
 
@@ -128,7 +145,7 @@ Android 版（LeviLauncher Android）也是在 **内容** 页面导入 `.mcaddon
 npm install          # 安装官方类型定义和 TypeScript
 npm run check        # 用 @minecraft/server 的类型定义检查全部脚本
 npm test             # 单元测试 + 在模拟的游戏 API 上运行真实脚本
-npm run build        # 校验并打包到 dist/（.mcaddon 和两个 .mcpack）
+npm run build        # 校验并打包到 dist/（.mcaddon 和三个 .mcpack）
 npm run gen:particles  # 从 Mojang/bedrock-samples 重新生成粒子子包
 ```
 
@@ -157,6 +174,9 @@ packs/
     manifest.json          含 3 个粒子子包
     texts/                 所有界面文字（zh_CN、en_US）
     subpacks/{vanilla,minimal,lite}/particles/
+  instant_ui/              界面秒开资源包（ui/_global_variables.json）
+native/                    Windows 原生模组（LeviLamina，C++ / xmake）
+native-android/            Android 原生模组（LeviLauncher 预加载器，C++ / CMake / NDK）
 tools/
   build.mjs  validate.mjs  gen-particles.mjs  make-icons.py
   test/                    测试与模拟的 @minecraft/server

@@ -1,0 +1,10 @@
+{
+  "type": "preload-native",
+  "name": "@MOD_NAME@",
+  "icon": "icon.png",
+  "author": "@MOD_AUTHOR@",
+  "version": "@MOD_VERSION@",
+  "description": "帧率上限、发热限帧、垂直同步、刷新率和 FPS 面板。只修改 EGL 图形接口，不依赖游戏版本。",
+  "entry": "libna_optimizer.so",
+  "minecraft_versions": []
+}

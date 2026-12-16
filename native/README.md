@@ -9,7 +9,7 @@
 
 > **版本要求很严格**：本模组针对 **LeviLamina 26.60.14** 编译，只支持游戏 **1.26.60.x**（Windows 版）。
 > 其他游戏版本上 LeviLamina 本身就不会加载，需要用对应版本的 LeviLamina 重新编译本模组。
-> Android、主机、iOS 都不支持。
+> 主机和 iOS 不支持。**Android 请用 [`native-android/`](../native-android/README.md)**（LeviLauncher Android 的 `.levipack`）。
 
 ## 功能
 

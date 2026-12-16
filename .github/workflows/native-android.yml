@@ -1,0 +1,83 @@
+name: Native mod (LeviLauncher Android)
+
+on:
+  push:
+    paths:
+      - "native-android/**"
+      - ".github/workflows/native-android.yml"
+  pull_request:
+    paths:
+      - "native-android/**"
+      - ".github/workflows/native-android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ANDROID_PLATFORM: android-28
+  NDK_PACKAGE: ndk;28.2.13676358 # r28c
+  # LiteLDev/preloader-android: the API LeviLauncher for Android loads mods with.
+  PRELOADER_COMMIT: cc08b40a31471d3e2dedb267f5f17b28da2b0604
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check out LeviLauncher's preloader
+        uses: actions/checkout@v7
+        with:
+          repository: LiteLDev/preloader-android
+          ref: ${{ env.PRELOADER_COMMIT }}
+          path: native-android/third_party/preloader
+
+      - name: Unit tests (host)
+        run: |
+          cmake -S native-android -B build/host
+          cmake --build build/host
+          ctest --test-dir build/host --output-on-failure
+
+      - name: Install the Android NDK
+        run: |
+          sudo apt-get update && sudo apt-get install -y ninja-build
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$NDK_PACKAGE" > /dev/null
+          echo "NDK=$ANDROID_HOME/ndk/${NDK_PACKAGE#ndk;}" >> "$GITHUB_ENV"
+
+      - name: Build (arm64-v8a)
+        run: |
+          cmake -S native-android -B build/android -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM="$ANDROID_PLATFORM" \
+            -DANDROID_STL=c++_shared \
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/android --target levipack
+
+      - name: Check the package
+        run: |
+          set -euo pipefail
+          BIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          SO=build/android/out/libna_optimizer.so
+          PACK=$(ls build/android/na-optimizer-*-arm64-v8a.levipack)
+          "$BIN/llvm-readelf" -h "$SO" > elf.txt
+          "$BIN/llvm-readelf" -Ws --dyn-syms "$SO" > symbols.txt
+          grep -q "Machine:.*AArch64" elf.txt
+          grep -q " PLGetModRegistration$" symbols.txt
+          python3 - "$PACK" <<'PY'
+          import json, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              names = sorted(n for n in z.namelist() if not n.endswith("/"))
+              assert names == ["na-optimizer/icon.png", "na-optimizer/libna_optimizer.so", "na-optimizer/manifest.json"], names
+              m = json.loads(z.read("na-optimizer/manifest.json"))
+              assert m["type"] == "preload-native" and m["entry"] == "libna_optimizer.so", m
+              print("package ok:", names, m["version"])
+          PY
+          echo "PACK=$PACK" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: na-optimizer-android-arm64
+          path: ${{ env.PACK }}
+          if-no-files-found: error

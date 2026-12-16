@@ -13,6 +13,17 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BP = join(ROOT, 'packs', 'behavior_pack');
 const RP = join(ROOT, 'packs', 'resource_pack');
+const UI = join(ROOT, 'packs', 'instant_ui');
+
+/** UI transition variables the instant UI pack may override (all exist in vanilla _global_variables.json). */
+export const UI_TRANSITION_VARIABLES = [
+  '$transition_time_push_size',
+  '$transition_time_pop_size',
+  '$transition_time_push',
+  '$transition_time_pop',
+  '$container_transition_time_push',
+  '$container_transition_time_pop',
+];
 
 /** @type {string[]} */
 const errors = [];
@@ -81,7 +92,7 @@ export function findCalls(src) {
 }
 
 async function checkJson() {
-  for (const file of [...(await walk(BP)), ...(await walk(RP))]) {
+  for (const file of [...(await walk(BP)), ...(await walk(RP)), ...(await walk(UI))]) {
     if (!file.endsWith('.json')) continue;
     try {
       JSON.parse(await readFile(file, 'utf8'));
@@ -94,7 +105,15 @@ async function checkJson() {
 async function checkManifests() {
   const bp = JSON.parse(await readFile(join(BP, 'manifest.json'), 'utf8'));
   const rp = JSON.parse(await readFile(join(RP, 'manifest.json'), 'utf8'));
-  const uuids = [bp.header.uuid, ...bp.modules.map((m) => m.uuid), rp.header.uuid, ...rp.modules.map((m) => m.uuid)];
+  const ui = JSON.parse(await readFile(join(UI, 'manifest.json'), 'utf8'));
+  const uuids = [bp, rp, ui].flatMap((m) => [m.header.uuid, ...m.modules.map((/** @type {{uuid: string}} */ mod) => mod.uuid)]);
+  if (!existsSync(join(UI, 'pack_icon.png'))) fail('instant UI pack has no pack_icon.png');
+  const vars = JSON.parse(await readFile(join(UI, 'ui', '_global_variables.json'), 'utf8'));
+  for (const [key, value] of Object.entries(vars)) {
+    if (!UI_TRANSITION_VARIABLES.includes(key)) fail(`instant UI overrides unexpected variable ${key}`);
+    // Zero-length animations might never fire their end events, which close screens; keep them tiny instead.
+    if (typeof value !== 'number' || value <= 0 || value > 0.05) fail(`instant UI ${key} should be a small positive number`);
+  }
   const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
   for (const u of uuids) if (!uuidRe.test(u)) fail(`bad UUID ${u}`);
   if (new Set(uuids).size !== uuids.length) fail('manifest UUIDs are not unique');
