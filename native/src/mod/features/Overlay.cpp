@@ -3,6 +3,7 @@
 
 #include <atomic>
 #include <chrono>
+#include <cstdint>
 #include <optional>
 #include <string>
 
@@ -117,7 +118,8 @@ void installOverlay() {
     visible  = NaOptimizer::getInstance().config().overlay.showOnStart;
     listener = ll::event::EventBus::getInstance().emplaceListener<ll::event::AfterUIRenderEvent>(
         [](ll::event::AfterUIRenderEvent& ev) {
-            if (ev.screenView().getScreenName() != "hud_screen") return;
+            // Count frames once per frame: only when the in-game HUD is drawn.
+            if (ev.screenView().getScreenName().find("hud_screen") == std::string::npos) return;
             countFrame();
             if (visible.load(std::memory_order_relaxed)) drawOverlay(ev.uiRenderContext());
         }

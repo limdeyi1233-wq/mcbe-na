@@ -58,6 +58,12 @@
 
 Android 版（LeviLauncher Android）也是在 **内容** 页面导入 `.mcaddon`。
 
+### 原生模组版（LeviLamina）
+
+如果你在 Windows 上用 LeviLauncher 并安装了 LeviLamina，还可以装 [`native/`](native/README.md) 里的原生模组。
+它能做附加包做不到的客户端优化：实体渲染距离、引擎粒子限制、按住 C 缩放、F6 显示 FPS 面板。
+它和附加包可以同时使用。原生模组只支持游戏 1.26.60.x，安装方法见 [native/README.md](native/README.md)。
+
 ### 选择粒子档位
 
 在 **设置 → 全局资源** 或世界的资源包列表里，点 “NA 优化 · 资源包” 旁边的齿轮：
