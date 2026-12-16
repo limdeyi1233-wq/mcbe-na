@@ -1,0 +1,44 @@
+name: Native mod (LeviLamina)
+
+on:
+  push:
+    paths:
+      - "native/**"
+      - ".github/workflows/native.yml"
+  pull_request:
+    paths:
+      - "native/**"
+      - ".github/workflows/native.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: xmake-io/github-action-setup-xmake@v1
+
+      - uses: actions/cache@v6
+        with:
+          path: ~/AppData/Local/.xmake
+          key: xmake-${{ hashFiles('native/xmake.lua') }}
+          restore-keys: xmake-
+
+      - uses: ZhongRuoyu/setup-llvm@v0
+        with:
+          llvm-version: 22
+
+      - run: xmake repo -u
+
+      - run: xmake f -a x64 -m release -p windows -v -y --target_type=client
+
+      - run: xmake -v -y
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: na-optimizer-native-windows-x64
+          path: native/bin/

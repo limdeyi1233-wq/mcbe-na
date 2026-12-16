@@ -1,0 +1,9 @@
+{
+    "name": "${modName}",
+    "entry": "${modFile}",
+    "version": "${modVersion}",
+    "type": "native",
+    "platform": "${modPlatform}",
+    "author": "NA Optimizer",
+    "description": "Client-side optimization: entity render distance, particle limits, zoom and an FPS overlay."
+}
